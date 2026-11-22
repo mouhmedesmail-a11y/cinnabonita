@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinnabonita - Cinnamon Rolls</title>
+  <meta name="description" content="Cinnabonita cinnamon rolls shop" />
+  <meta property="og:title" content="Cinnabonita - Cinnamon Rolls" />
+  <meta property="og:description" content="Fresh cinnamon rolls" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://cinnabonita.example.com/" />
+  <meta property="og:image" content="https://cinnabonita.example.com/assets/images/logo.png" />
+  <link rel="icon" href="assets/images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <a class="logo-link" href="#"><img class="logo" src="assets/images/logo.png" alt="Cinnabonita logo" /></a>
+    <div class="header-actions">
+      <button class="btn lang-switch" data-i18n="lang.switch">English</button>
+      <button class="btn cart-btn" data-i18n="nav.cart">السلة <span class="cart-badge">0</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <h1 data-i18n="hero.title">أفضل رولات القرفة</h1>
+      <p data-i18n="hero.subtitle">طازجة، دافئة، لذيذة</p>
+      <a href="#menu" class="btn" data-i18n="hero.cta">تصفح القائمة</a>
+    </section>
+    <section id="menu"></section>
+    <section class="howto">
+      <h2 data-i18n="howto.title">كيفية الطلب</h2>
+      <ol>
+        <li data-i18n="howto.step1">اختر من القائمة</li>
+        <li data-i18n="howto.step2">أضف للسلة</li>
+        <li data-i18n="howto.step3">أرسل عبر واتساب</li>
+      </ol>
+    </section>
+    <div id="error" class="error" hidden></div>
+  </main>
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="drawer-header">
+      <span data-i18n="nav.cart">السلة</span>
+      <button class="drawer-close">&times;</button>
+    </div>
+    <div class="drawer-body"></div>
+    <form id="checkout-form" class="checkout-form">
+      <input name="name" required maxlength="100" aria-describedby="err-name" data-i18n-placeholder="form.name" />
+      <span class="err" data-err="name" id="err-name" aria-live="polite"></span>
+      <input name="phone" required inputmode="tel" pattern="[0-9+\\s-]{7,15}" maxlength="15" aria-describedby="err-phone" data-i18n-placeholder="form.phone" />
+      <span class="err" data-err="phone" id="err-phone" aria-live="polite"></span>
+      <input name="address" required maxlength="200" aria-describedby="err-address" data-i18n-placeholder="form.address" />
+      <span class="err" data-err="address" id="err-address" aria-live="polite"></span>
+      <textarea name="notes" maxlength="500" data-i18n-placeholder="form.notes"></textarea>
+      <button type="submit" class="btn" data-i18n="form.submit">إرسال الطلب</button>
+    </form>
+    <div class="drawer-footer">
+      <div class="drawer-total"></div>
+      <button class="btn" id="clear-cart">Clear</button>
+    </div>
+  </div>
+  <a class="wa-float" href="https://wa.me/201017738329" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+  <div id="modal" class="modal" hidden>
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Close">&times;</button>
+      <div class="modal-gallery"></div>
+      <h2 class="modal-name"></h2>
+      <p class="modal-desc"></p>
+      <ul class="modal-ingredients"></ul>
+      <div class="modal-sizes"></div>
+      <div class="modal-qty">
+        <label data-i18n="qty.label">الكمية</label>
+        <input type="number" min="1" max="20" value="1" />
+      </div>
+      <p class="modal-price"></p>
+      <button class="btn modal-add" data-i18n="cart.add">أضف للسلة</button>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "sizes": ["medium", "large"],
+  "category": "cinnamon-rolls",
+  "products": [
+    { "id": "caramel", "category": "cinnamon-rolls", "name": { "ar": "كراميل", "en": "Caramel" }, "description": { "ar": "سينابون بصوص الكراميل", "en": "Short description" }, "ingredients": { "ar": [" placeholder" ], "en": ["placeholder"] }, "images": ["assets/images/caramel.png"], "available": true, "prices": { "medium": 50, "large": 70 } },
+    { "id": "chocolate", "category": "cinnamon-rolls", "name": { "ar": "شوكولاتة", "en": "Chocolate" }, "description": { "ar": "سينابون بصوص الكرامي", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/chocolate.png"], "available": true, "prices": { "medium": 60, "large": 80 } },
+    { "id": "blueberry", "category": "cinnamon-rolls", "name": { "ar": "توت أزرق", "en": "Blueberry" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/blueberry.png"], "available": true, "prices": { "medium": 70, "large": 0 } },
+    { "id": "red-berry", "category": "cinnamon-rolls", "name": { "ar": "توت أحمر", "en": "Red Berry" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/red-berry.png"], "available": true, "prices": { "medium": 80, "large": 100 } },
+    { "id": "strawberry", "category": "cinnamon-rolls", "name": { "ar": "فراولة", "en": "Strawberry" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/strawberry.png"], "available": true, "prices": { "medium": 90, "large": 110 } },
+    { "id": "cherry", "category": "cinnamon-rolls", "name": { "ar": "كرز", "en": "Cherry" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/cherry.png"], "available": true, "prices": { "medium": 80, "large": 100 } },
+    { "id": "lotus", "category": "cinnamon-rolls", "name": { "ar": "لوتس", "en": "Lotus" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/lotus.png"], "available": true, "prices": { "medium": 120, "large": 140 } },
+    { "id": "hazelnut", "category": "cinnamon-rolls", "name": { "ar": "بندق", "en": "Hazelnut" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/hazelnut.png"], "available": true, "prices": { "medium": 100, "large": 120 } },
+    { "id": "mixed-nuts", "category": "cinnamon-rolls", "name": { "ar": "مكسرات مشكلة", "en": "Mixed Nuts" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/mixed-nuts.png"], "available": true, "prices": { "medium": 70, "large": 0 } }
+  ]
+}

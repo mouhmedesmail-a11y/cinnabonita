@@ -1,0 +1,10 @@
+{
+  "brandName": { "ar": "سينابونيتا", "en": "Cinnabonita" },
+  "whatsappNumber": "2001017738329",
+  "currency": { "ar": "ج.م", "en": "EGP" },
+  "logo": "assets/images/logo.png",
+  "whatsapp": {
+    "number": "2001017738329",
+    "defaultMessage": "Hello, I would like to order cinnamon rolls."
+  }
+}
