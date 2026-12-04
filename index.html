@@ -3,84 +3,184 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cinnabonita - Cinnamon Rolls</title>
-  <meta name="description" content="Cinnabonita cinnamon rolls shop" />
+  <meta name="theme-color" content="#120A08" />
+  <title>Cinnabonita - سينابونيتا</title>
+  <meta name="description" content="سينابونيتا - متجر رولات القرفة الطازجة واللذيذة" />
   <meta property="og:title" content="Cinnabonita - Cinnamon Rolls" />
   <meta property="og:description" content="Fresh cinnamon rolls" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://cinnabonita.example.com/" />
-  <meta property="og:image" content="https://cinnabonita.example.com/assets/images/logo.png" />
-  <link rel="icon" href="assets/images/logo.png" />
+  <meta property="og:image" content="assets/images/logo-share.jpg" />
+  <meta property="og:image:alt" content="شعار سينابونيتا" />
+  <link rel="icon" href="assets/images/logo-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <header>
-    <a class="logo-link" href="#"><img class="logo" src="assets/images/logo.png" alt="Cinnabonita logo" /></a>
+    <a class="logo-link" href="#">
+      <img class="logo" src="assets/images/logo-icon.png" width="144" height="144" alt="" />
+      <div class="brand-text">
+        <span class="brand-title" data-i18n="brand.name">سينابونيتا</span>
+        <span class="brand-sub" data-i18n="brand.sub">CINNABONITA</span>
+      </div>
+    </a>
     <div class="header-actions">
       <button class="btn lang-switch" data-i18n="lang.switch">English</button>
-      <button class="btn cart-btn" data-i18n="nav.cart">السلة <span class="cart-badge">0</span></button>
+      <button class="btn cart-btn" type="button" aria-haspopup="dialog" aria-controls="cart-drawer" aria-expanded="false">
+        <span data-i18n="nav.cart">السلة</span>
+        <span class="cart-badge">0</span>
+      </button>
     </div>
+    <span class="store-status" id="store-status" role="status"></span>
   </header>
+
   <main>
-    <section class="hero">
-      <h1 data-i18n="hero.title">أفضل رولات القرفة</h1>
-      <p data-i18n="hero.subtitle">طازجة، دافئة، لذيذة</p>
-      <a href="#menu" class="btn" data-i18n="hero.cta">تصفح القائمة</a>
+    <section class="hero hero-molten" id="hero-molten">
+      <!-- Luscious Molten Glaze Drips along top -->
+      <div class="molten-drips-container" aria-hidden="true">
+        <svg class="molten-drips-svg" viewBox="0 0 1200 100" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="caramelDripGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#D4843A" />
+              <stop offset="35%" stop-color="#F7D07B" />
+              <stop offset="70%" stop-color="#E5A93C" />
+              <stop offset="100%" stop-color="#B97C19" />
+            </linearGradient>
+            <linearGradient id="chocolateDripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2A1612" />
+              <stop offset="100%" stop-color="#160D0B" />
+            </linearGradient>
+          </defs>
+          <path class="drip-back" fill="url(#chocolateDripGrad)" d="M0,0 L1200,0 L1200,35 C1130,45 1100,18 1050,32 C1000,45 960,68 920,62 C880,58 850,25 800,30 C750,35 730,75 690,78 C650,82 620,40 570,35 C520,30 490,68 450,72 C410,76 380,22 330,28 C280,32 260,65 220,60 C180,55 150,18 100,28 C50,38 25,58 0,48 Z" />
+          <path class="drip-front" fill="url(#caramelDripGrad)" d="M0,0 L1200,0 L1200,24 C1150,38 1120,62 1080,58 C1040,52 1010,20 960,28 C910,38 880,75 840,78 C800,82 770,32 720,28 C670,22 640,65 600,68 C560,72 530,18 480,24 C430,28 400,85 360,88 C320,92 290,38 240,32 C190,28 160,58 120,62 C80,68 50,22 0,30 Z" />
+        </svg>
+      </div>
+
+      <!-- Interactive Molten Cursor Glow Follower -->
+      <div class="molten-cursor-glaze" id="molten-cursor" aria-hidden="true"></div>
+
+      <!-- Molten Golden Brand Engraving (Illuminated by Glaze) -->
+      <div class="molten-watermark" aria-hidden="true">
+        <span class="watermark-ar">سينابونيتا</span>
+        <span class="watermark-en">CINNABONITA</span>
+      </div>
+
+      <!-- Hero Main Content -->
+      <div class="hero-content-wrap">
+        <div class="hero-badge molten-badge">
+          <span class="badge-icon">🍯</span>
+          <span data-i18n="hero.molten_badge">سينابونيتا • صوص الكراميل والشوكولاتة الساخن</span>
+          <span class="badge-icon">🍫</span>
+        </div>
+        <h1 data-i18n="hero.title">أفضل رولات القرفة</h1>
+        <p data-i18n="hero.molten_subtitle">طازجة، مغمورة بالكراميل الذهبي والشوكولاتة البلجيكية الغنية</p>
+        <div class="hero-actions">
+          <a href="#menu-title" class="btn btn-molten" data-i18n="hero.cta">تصفح القائمة</a>
+        </div>
+        <span class="molten-interactive-hint" data-i18n="hero.molten_hint">✨ حرّك الماوس لتدفق صوص الكراميل والشوكولاتة</span>
+      </div>
     </section>
-    <section id="menu"></section>
+
+    <h2 id="menu-title" class="section-title" data-i18n="menu.title">قائمتنا</h2>
+    <p class="catalog-note" data-i18n="menu.image_note">صور المنتجات توضيحية ومولّدة رقميًا.</p>
+    <div id="error" class="error" hidden>
+      <p id="error-message" role="alert"></p>
+      <button type="button" class="btn retry-btn" data-i18n="retry">إعادة المحاولة</button>
+    </div>
+    <section id="menu" class="menu-section"></section>
+
+    <section class="reviews-section" id="reviews"></section>
+
     <section class="howto">
       <h2 data-i18n="howto.title">كيفية الطلب</h2>
       <ol>
-        <li data-i18n="howto.step1">اختر من القائمة</li>
-        <li data-i18n="howto.step2">أضف للسلة</li>
-        <li data-i18n="howto.step3">أرسل عبر واتساب</li>
+        <li data-i18n="howto.step1">اختر من القائمة نكهتك المفضلة</li>
+        <li data-i18n="howto.step2">حدد الحجم وأضف للسلة</li>
+        <li data-i18n="howto.step3">أرسل الطلب مباشرة عبر واتساب</li>
       </ol>
     </section>
-    <div id="error" class="error" hidden></div>
+
   </main>
-  <div id="cart-drawer" class="cart-drawer">
+
+  <footer>
+    <p data-i18n="footer.text">© 2026 سينابونيتا. جميع الحقوق محفوظة.</p>
+  </footer>
+
+  <div id="cart-backdrop" class="cart-backdrop" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" inert>
     <div class="drawer-header">
-      <span data-i18n="nav.cart">السلة</span>
-      <button class="drawer-close">&times;</button>
+      <span id="cart-title" class="drawer-title" data-i18n="nav.cart">السلة</span>
+      <button type="button" class="drawer-close" aria-label="إغلاق السلة" data-i18n-label="cart.close">&times;</button>
     </div>
-    <div class="drawer-body"></div>
-    <form id="checkout-form" class="checkout-form">
-      <input name="name" required maxlength="100" aria-describedby="err-name" data-i18n-placeholder="form.name" />
-      <span class="err" data-err="name" id="err-name" aria-live="polite"></span>
-      <input name="phone" required inputmode="tel" pattern="[0-9+\\s-]{7,15}" maxlength="15" aria-describedby="err-phone" data-i18n-placeholder="form.phone" />
-      <span class="err" data-err="phone" id="err-phone" aria-live="polite"></span>
-      <input name="address" required maxlength="200" aria-describedby="err-address" data-i18n-placeholder="form.address" />
-      <span class="err" data-err="address" id="err-address" aria-live="polite"></span>
-      <textarea name="notes" maxlength="500" data-i18n-placeholder="form.notes"></textarea>
-      <button type="submit" class="btn" data-i18n="form.submit">إرسال الطلب</button>
-    </form>
-    <div class="drawer-footer">
-      <div class="drawer-total"></div>
-      <button class="btn" id="clear-cart">Clear</button>
+    <div class="drawer-scroll-container">
+      <div class="drawer-body"></div>
+      <div class="drawer-controls" id="drawer-controls">
+        <div class="control-group">
+          <label for="f-area" data-i18n="cart.area">منطقة التوصيل</label>
+          <select id="f-area" name="area" class="area-select"></select>
+        </div>
+        <div class="control-group">
+          <label for="promo-input" data-i18n="cart.promo">كود الخصم</label>
+          <div class="promo-row">
+            <input id="promo-input" type="text" maxlength="24" data-i18n-placeholder="cart.promo_ph" />
+            <button type="button" class="btn btn-promo" id="apply-promo-btn" data-i18n="cart.promo_apply">تطبيق</button>
+          </div>
+          <span class="promo-msg" id="promo-msg" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="drawer-summary">
+        <div class="drawer-total"></div>
+        <button class="btn btn-secondary" id="clear-cart" data-i18n="cart.clear">إفراغ السلة</button>
+      </div>
+      <form id="checkout-form" class="checkout-form" novalidate>
+        <label for="f-name" data-i18n="form.name">الاسم *</label>
+        <input id="f-name" name="name" autocomplete="name" required maxlength="100" aria-describedby="err-name" data-i18n-placeholder="form.name.ph" />
+        <span class="err" data-err="name" id="err-name" aria-live="polite"></span>
+
+        <label for="f-phone" data-i18n="form.phone">رقم الهاتف *</label>
+        <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required maxlength="32" aria-describedby="err-phone" data-i18n-placeholder="form.phone.ph" />
+        <span class="err" data-err="phone" id="err-phone" aria-live="polite"></span>
+
+        <label for="f-address" data-i18n="form.address">العنوان *</label>
+        <textarea id="f-address" name="address" autocomplete="street-address" required maxlength="200" aria-describedby="err-address" data-i18n-placeholder="form.address.ph"></textarea>
+        <span class="err" data-err="address" id="err-address" aria-live="polite"></span>
+
+        <label for="f-notes" data-i18n="form.notes">ملاحظات (اختياري)</label>
+        <textarea id="f-notes" name="notes" maxlength="500" data-i18n-placeholder="form.notes.ph"></textarea>
+
+        <div class="err general-err" id="form-general-err" aria-live="polite"></div>
+        <button type="submit" class="btn btn-submit" data-i18n="form.submit">إرسال الطلب عبر واتساب</button>
+      </form>
     </div>
-  </div>
-  <a class="wa-float" href="https://wa.me/201017738329" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+  </aside>
+
+  <a class="wa-float" id="wa-float" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" data-i18n-label="whatsapp.chat" hidden>💬</a>
+
   <div id="modal" class="modal" hidden>
-    <div class="modal-content" role="dialog" aria-modal="true">
-      <button class="modal-close" aria-label="Close">&times;</button>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" aria-label="إغلاق تفاصيل المنتج" data-i18n-label="product.close">&times;</button>
       <div class="modal-gallery"></div>
-      <h2 class="modal-name"></h2>
+      <p class="catalog-note" data-i18n="menu.image_note">صور المنتجات توضيحية ومولّدة رقميًا.</p>
+      <h2 id="modal-title" class="modal-name"></h2>
       <p class="modal-desc"></p>
       <ul class="modal-ingredients"></ul>
       <div class="modal-sizes"></div>
+      <div class="modal-addons" id="modal-addons"></div>
       <div class="modal-qty">
-        <label data-i18n="qty.label">الكمية</label>
-        <input type="number" min="1" max="20" value="1" />
+        <label for="modal-quantity" data-i18n="qty.label">الكمية</label>
+        <input id="modal-quantity" type="number" min="1" max="20" value="1" />
       </div>
       <p class="modal-price"></p>
       <button class="btn modal-add" data-i18n="cart.add">أضف للسلة</button>
     </div>
   </div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
   <script src="js/i18n.js"></script>
+  <script src="js/dialog.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/whatsapp.js"></script>
   <script src="js/app.js"></script>

@@ -1,15 +1,216 @@
 {
-  "sizes": ["medium", "large"],
+  "sizes": [
+    { "id": "medium", "name": { "ar": "وسط", "en": "Medium" } },
+    { "id": "large", "name": { "ar": "كبير", "en": "Large" } }
+  ],
+  "categories": [
+    { "id": "all", "name": { "ar": "الكل", "en": "All" } },
+    { "id": "cinnamon-rolls", "name": { "ar": "رولات القرفة", "en": "Cinnamon Rolls" } },
+    { "id": "boxes", "name": { "ar": "بوكسات التوفير", "en": "Combo Boxes" } }
+  ],
+  "addons": [
+    { "id": "extra-caramel", "name": { "ar": "إكسترا صوص كراميل", "en": "Extra Caramel Sauce" }, "price": 15 },
+    { "id": "extra-chocolate", "name": { "ar": "إكسترا شوكولاتة بلجيكية", "en": "Extra Belgian Chocolate" }, "price": 15 },
+    { "id": "extra-frosting", "name": { "ar": "إكسترا فروستينج جبنة كريمي", "en": "Extra Cream Cheese Frosting" }, "price": 15 },
+    { "id": "extra-pecans", "name": { "ar": "إكسترا مكسرات بيكان وعين جمل", "en": "Extra Pecans & Walnuts" }, "price": 25 }
+  ],
   "category": "cinnamon-rolls",
   "products": [
-    { "id": "caramel", "category": "cinnamon-rolls", "name": { "ar": "كراميل", "en": "Caramel" }, "description": { "ar": "سينابون بصوص الكراميل", "en": "Short description" }, "ingredients": { "ar": [" placeholder" ], "en": ["placeholder"] }, "images": ["assets/images/caramel.png"], "available": true, "prices": { "medium": 50, "large": 70 } },
-    { "id": "chocolate", "category": "cinnamon-rolls", "name": { "ar": "شوكولاتة", "en": "Chocolate" }, "description": { "ar": "سينابون بصوص الكرامي", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/chocolate.png"], "available": true, "prices": { "medium": 60, "large": 80 } },
-    { "id": "blueberry", "category": "cinnamon-rolls", "name": { "ar": "توت أزرق", "en": "Blueberry" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/blueberry.png"], "available": true, "prices": { "medium": 70, "large": 0 } },
-    { "id": "red-berry", "category": "cinnamon-rolls", "name": { "ar": "توت أحمر", "en": "Red Berry" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/red-berry.png"], "available": true, "prices": { "medium": 80, "large": 100 } },
-    { "id": "strawberry", "category": "cinnamon-rolls", "name": { "ar": "فراولة", "en": "Strawberry" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/strawberry.png"], "available": true, "prices": { "medium": 90, "large": 110 } },
-    { "id": "cherry", "category": "cinnamon-rolls", "name": { "ar": "كرز", "en": "Cherry" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/cherry.png"], "available": true, "prices": { "medium": 80, "large": 100 } },
-    { "id": "lotus", "category": "cinnamon-rolls", "name": { "ar": "لوتس", "en": "Lotus" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/lotus.png"], "available": true, "prices": { "medium": 120, "large": 140 } },
-    { "id": "hazelnut", "category": "cinnamon-rolls", "name": { "ar": "بندق", "en": "Hazelnut" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/hazelnut.png"], "available": true, "prices": { "medium": 100, "large": 120 } },
-    { "id": "mixed-nuts", "category": "cinnamon-rolls", "name": { "ar": "مكسرات مشكلة", "en": "Mixed Nuts" }, "description": { "ar": "وصف مختصر", "en": "Short description" }, "ingredients": { "ar": ["placeholder"], "en": ["placeholder"] }, "images": ["assets/images/mixed-nuts.png"], "available": true, "prices": { "medium": 70, "large": 0 } }
+    {
+      "id": "caramel",
+      "category": "cinnamon-rolls",
+      "bestseller": true,
+      "name": { "ar": "كراميل", "en": "Caramel" },
+      "description": {
+        "ar": "رول القرفة الكلاسيكي الطازج مغطى بصوص الكراميل الذهبي اللذيذ وجبنة كريمية ناعمة.",
+        "en": "Fresh classic cinnamon roll topped with golden caramel sauce and rich cream cheese."
+      },
+      "ingredients": {
+        "ar": ["قرفة سيلانية فاخرة", "صوص كراميل ناعم", "فروستينج جبنة كريمي", "عجينة بريوش طازجة"],
+        "en": ["Ceylon cinnamon", "Smooth caramel sauce", "Cream cheese frosting", "Fresh brioche dough"]
+      },
+      "images": ["assets/images/caramel.webp"],
+      "available": true,
+      "prices": { "medium": 50, "large": 70 }
+    },
+    {
+      "id": "chocolate",
+      "category": "cinnamon-rolls",
+      "bestseller": true,
+      "name": { "ar": "شوكولاتة", "en": "Chocolate" },
+      "description": {
+        "ar": "رول قرفة شهي مغمور بصوص الشوكولاتة البلجيكية الغنية مع طبقة الفروستينج الفاخرة.",
+        "en": "Delicious cinnamon roll smothered in rich Belgian chocolate sauce and signature frosting."
+      },
+      "ingredients": {
+        "ar": ["قرفة فاخرة", "شوكولاتة بلجيكية داكنة", "فروستينج كريمي", "رقائق شوكولاتة"],
+        "en": ["Premium cinnamon", "Belgian chocolate sauce", "Cream cheese frosting", "Chocolate chips"]
+      },
+      "images": ["assets/images/chocolate.webp"],
+      "available": true,
+      "prices": { "medium": 60, "large": 80 }
+    },
+    {
+      "id": "lotus",
+      "category": "cinnamon-rolls",
+      "bestseller": true,
+      "name": { "ar": "لوتس", "en": "Lotus" },
+      "description": {
+        "ar": "عشاق اللوتس! رول قرفة مغطى بزبدة اللوتس الذائبة وبسكويت لوتس مقرمش.",
+        "en": "For Lotus lovers! Warm roll drenched in melted Lotus Biscoff spread and biscuit crumbs."
+      },
+      "ingredients": {
+        "ar": ["زبدة لوتس بيسكوف", "بسكويت لوتس مطحون", "قرفة فاخرة", "كريمة غنية"],
+        "en": ["Lotus Biscoff spread", "Crushed Lotus biscuits", "Ceylon cinnamon", "Rich cream"]
+      },
+      "images": ["assets/images/lotus.webp"],
+      "available": true,
+      "prices": { "medium": 120, "large": 140 }
+    },
+    {
+      "id": "blueberry",
+      "category": "cinnamon-rolls",
+      "name": { "ar": "توت أزرق", "en": "Blueberry" },
+      "description": {
+        "ar": "مزيج منعش من صوص التوت الأزرق الطبيعي مع دفء القرفة والكريمة الغنية.",
+        "en": "Refreshing blend of real blueberry coulis with warm cinnamon and rich cream."
+      },
+      "ingredients": {
+        "ar": ["توت أزرق طبيعي", "قرفة طازجة", "فروستينج جبنة كريمي", "عسل طبيعي"],
+        "en": ["Wild blueberries", "Fresh cinnamon", "Cream cheese frosting", "Pure honey"]
+      },
+      "images": ["assets/images/blueberry.webp"],
+      "available": true,
+      "prices": { "medium": 70, "large": 90 }
+    },
+    {
+      "id": "red-berry",
+      "category": "cinnamon-rolls",
+      "name": { "ar": "توت أحمر", "en": "Red Berry" },
+      "description": {
+        "ar": "نكهة متوازنة بين حلاوة السينابون وحموضة التوت الأحمر اللذيذة.",
+        "en": "A vibrant balance between sweet cinnamon roll and tangy red berry compote."
+      },
+      "ingredients": {
+        "ar": ["توت أحمر بري", "قرفة فاخرة", "فروستينج كريمي", "عصير ليمون طبيعي"],
+        "en": ["Wild raspberries", "Premium cinnamon", "Cream cheese frosting", "Fresh lemon zest"]
+      },
+      "images": ["assets/images/red-berry.webp"],
+      "available": true,
+      "prices": { "medium": 80, "large": 100 }
+    },
+    {
+      "id": "strawberry",
+      "category": "cinnamon-rolls",
+      "name": { "ar": "فراولة", "en": "Strawberry" },
+      "description": {
+        "ar": "رول القرفة المحبب مع قطع الفراولة وصوص الفراولة الطازج الشهي.",
+        "en": "Classic cinnamon roll topped with fresh strawberry compote and creamy glaze."
+      },
+      "ingredients": {
+        "ar": ["فراولة طازجة", "صوص فراولة طبيعي", "قرفة فاخرة", "فروستينج كريمي"],
+        "en": ["Fresh strawberries", "Natural strawberry sauce", "Ceylon cinnamon", "Cream frosting"]
+      },
+      "images": ["assets/images/strawberry.webp"],
+      "available": true,
+      "prices": { "medium": 90, "large": 110 }
+    },
+    {
+      "id": "cherry",
+      "category": "cinnamon-rolls",
+      "name": { "ar": "كرز", "en": "Cherry" },
+      "description": {
+        "ar": "رول قرفة مخبوز بعناية ومغطى بقطع الكرز وصوص الكرز الأسود الفاخر.",
+        "en": "Carefully baked cinnamon roll crowned with succulent black cherries and sweet glaze."
+      },
+      "ingredients": {
+        "ar": ["كرز أسود فاخر", "قرفة عطرية", "فروستينج جبنة كريمي"],
+        "en": ["Dark cherries", "Aromatic cinnamon", "Cream cheese frosting"]
+      },
+      "images": ["assets/images/cherry.webp"],
+      "available": true,
+      "prices": { "medium": 80, "large": 100 }
+    },
+    {
+      "id": "hazelnut",
+      "category": "cinnamon-rolls",
+      "name": { "ar": "بندق", "en": "Hazelnut" },
+      "description": {
+        "ar": "مزيج رائع من صوص البندق والشوكولاتة مع قطع البندق المحمص المقرمش.",
+        "en": "Irresistible blend of roasted hazelnut cream, chocolate drizzle, and crunchy toasted nuts."
+      },
+      "ingredients": {
+        "ar": ["بندق محمص مقرمش", "كريمة بندق فاخرة", "قرفة طازجة", "شوكولاتة ناعمة"],
+        "en": ["Toasted crunchy hazelnuts", "Hazelnut praline cream", "Ceylon cinnamon", "Smooth chocolate"]
+      },
+      "images": ["assets/images/hazelnut.webp"],
+      "available": true,
+      "prices": { "medium": 100, "large": 120 }
+    },
+    {
+      "id": "mixed-nuts",
+      "category": "cinnamon-rolls",
+      "name": { "ar": "مكسرات مشكلة", "en": "Mixed Nuts" },
+      "description": {
+        "ar": "رول القرفة الغني مع تشكيلة فاخرة من عين الجمل واللوز والبندق وصوص الكراميل.",
+        "en": "Decadent cinnamon roll loaded with toasted walnuts, almonds, pecans, and warm caramel."
+      },
+      "ingredients": {
+        "ar": ["عين جمل محمص", "لوز وبندق", "صوص كراميل دافئ", "قرفة سيلانية"],
+        "en": ["Roasted walnuts", "Almonds and pecans", "Warm caramel drizzle", "Ceylon cinnamon"]
+      },
+      "images": ["assets/images/mixed-nuts.webp"],
+      "available": true,
+      "prices": { "medium": 70, "large": 90 }
+    },
+    {
+      "id": "box-4",
+      "category": "boxes",
+      "name": { "ar": "بوكس السعادة (4 قطع)", "en": "Happiness Box (4 Rolls)" },
+      "description": {
+        "ar": "تشكيلة مختارة من 4 رولات قرفة طازجة (كراميل، شوكولاتة، لوتس، ومكسرات) في علبة فاخرة.",
+        "en": "Curated box of 4 fresh cinnamon rolls (Caramel, Chocolate, Lotus, Mixed Nuts) in luxury packaging."
+      },
+      "ingredients": {
+        "ar": ["رول كراميل", "رول شوكولاتة", "رول لوتس", "رول مكسرات مشكلة"],
+        "en": ["Caramel Roll", "Chocolate Roll", "Lotus Roll", "Mixed Nuts Roll"]
+      },
+      "images": ["assets/images/box-4.webp"],
+      "available": true,
+      "prices": { "medium": 240, "large": 310 }
+    },
+    {
+      "id": "box-6",
+      "category": "boxes",
+      "bestseller": true,
+      "name": { "ar": "بوكس العيلة (6 قطع)", "en": "Family Box (6 Rolls)" },
+      "description": {
+        "ar": "بوكس التوفير المثالي! 6 قطع سينابون ساخنة بنكهاتنا الأكثر طلباً بسعر خاص.",
+        "en": "The ultimate value box! 6 warm cinnamon rolls of our most requested flavors at a special price."
+      },
+      "ingredients": {
+        "ar": ["2 كراميل", "1 شوكولاتة", "1 لوتس", "1 فراولة", "1 بندق"],
+        "en": ["2 Caramel", "1 Chocolate", "1 Lotus", "1 Strawberry", "1 Hazelnut"]
+      },
+      "images": ["assets/images/box-6.webp"],
+      "available": true,
+      "prices": { "medium": 340, "large": 440 }
+    },
+    {
+      "id": "box-12",
+      "category": "boxes",
+      "name": { "ar": "بوكس اللمة الملكي (12 قطعة)", "en": "Royal Party Box (12 Rolls)" },
+      "description": {
+        "ar": "للمناسبات والتجمعات الكبيرة: 12 قطعة سينابون متنوعة تغطي جميع الأذواق بأفضل سعر.",
+        "en": "Made for gatherings & celebrations: 12 assorted gourmet cinnamon rolls covering all flavors."
+      },
+      "ingredients": {
+        "ar": ["تشكيلة شاملة من جميع النكهات الـ 9", "علبة هدايا ملكية فاخرة"],
+        "en": ["Full assortment of all 9 flavors", "Luxury royal gift box"]
+      },
+      "images": ["assets/images/box-12.webp"],
+      "available": true,
+      "prices": { "medium": 650, "large": 850 }
+    }
   ]
 }

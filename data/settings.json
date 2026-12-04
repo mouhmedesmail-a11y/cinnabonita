@@ -1,10 +1,30 @@
 {
   "brandName": { "ar": "سينابونيتا", "en": "Cinnabonita" },
-  "whatsappNumber": "2001017738329",
+  "whatsappNumber": "201017738329",
   "currency": { "ar": "ج.م", "en": "EGP" },
-  "logo": "assets/images/logo.png",
+  "logo": "assets/images/logo-icon.png",
   "whatsapp": {
-    "number": "2001017738329",
-    "defaultMessage": "Hello, I would like to order cinnamon rolls."
+    "number": "201017738329",
+    "defaultMessage": {
+      "ar": "مرحبًا، أود طلب رولات القرفة.",
+      "en": "Hello, I would like to order cinnamon rolls."
+    }
+  },
+  "storeHours": {
+    "openHour": 10,
+    "closeHour": 24
+  },
+  "deliveryAreas": [
+    { "id": "pickup", "name": { "ar": "استلام من الفرع (مجاناً)", "en": "Store Pickup (Free)" }, "fee": 0 },
+    { "id": "maadi", "name": { "ar": "المعادي", "en": "Maadi" }, "fee": 25 },
+    { "id": "zamalek", "name": { "ar": "الزمالك / وسط البلد", "en": "Zamalek / Downtown" }, "fee": 30 },
+    { "id": "nasr-city", "name": { "ar": "مدينة نصر", "en": "Nasr City" }, "fee": 35 },
+    { "id": "heliopolis", "name": { "ar": "مصر الجديدة", "en": "Heliopolis" }, "fee": 35 },
+    { "id": "new-cairo", "name": { "ar": "التجمع الخامس", "en": "New Cairo" }, "fee": 45 },
+    { "id": "october", "name": { "ar": "6 أكتوبر / الشيخ زايد", "en": "6th of October / Zayed" }, "fee": 50 }
+  ],
+  "promoCodes": {
+    "WELCOME10": { "type": "percent", "value": 10 },
+    "CINNA20": { "type": "fixed", "value": 20 }
   }
 }
