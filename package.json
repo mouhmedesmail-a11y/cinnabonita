@@ -1,0 +1,12 @@
+{
+  "name": "cinnabonita",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.js",
+    "build": "node scripts/build.js",
+    "admin": "node scripts/admin-server.js"
+  }
+}

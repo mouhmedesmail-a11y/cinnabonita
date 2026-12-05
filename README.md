@@ -2,17 +2,27 @@
 
 Static bilingual (Arabic default, English) cinnamon rolls shop.
 
-## Run
-Serve over HTTP: `python -m http.server 8080` then open http://localhost:8080.
+## تشغيل الموقع
 
-## Edit products
-Edit `data/products.json`: products array, sizes array, categories via product.category.
-The cart persists in localStorage. Cart lines are grouped by product, size, and add-ons.
-WhatsApp checkout builds message in current language using settings.whatsappNumber.
-Opening hours use Cairo time.
+من مجلد المشروع، شغّل `python -m http.server 8080` وافتح `http://localhost:8080`. الواجهة ثابتة وتستخدم JavaScript، ويكتمل إرسال الطلب في واتساب.
 
-## Publish
+## تحديث الكتالوج
 
-Once the public URL is available, add `og:url` to the head of `index.html` and set `og:image` to the absolute public URL of `assets/images/logo-share.jpg`. Check the resulting link preview after deployment.
+1. ثبّت Node.js 22 أو أحدث، ثم شغّل `npm run admin` من مجلد المشروع. استخدم `npm.cmd run admin` في PowerShell إذا منع تشغيل ملف npm.ps1.
+2. افتح الرابط المحلي الخاص الذي يظهر في الطرفية. اختر منتجًا لتعديله أو اضغط «إضافة منتج». أدخل بيانات اللغتين واختر القسم والصورة. اترك سعر المقاس فارغًا إن لم يُبَع لهذا المنتج، وحدد الإضافات الخاصة به. يمكنك إضافة مقاس جديد من قسم المقاسات.
+3. عاين البطاقة واحفظ. الحفظ يحدّث بيانات المشروع محليًا. اضغط «نشر التعديلات إلى GitHub» لرفع تعديلات الكتالوج بعد ربط `origin` بمستودع GitHub وتهيئة بيانات اعتماد Git. ارفع تحديثات الكود من Git قبل استخدام هذا الزر.
+4. اضبط ساعات العمل وسياسة الطلبات المؤجلة وعنوان الموقع ورقم واتساب من الإعدادات. الاستلام معطّل حاليًا، وتُملأ بيانات الفرع عند توفره.
 
-The catalogue uses optimized WebP illustrations generated with ImageGen. Replace the image paths in `data/products.json` when actual product photography is available, and remove the illustration notice once all product images are replaced.
+يظل `data/products.json` المصدر المباشر للكتالوج. لكل منتج معرّف ثابت وقسم وبيانات باللغتين، ومصفوفة صور، وقاموس `prices` للمقاسات المعروضة. يحدد `addonIds` الإضافات المناسبة، والمصفوفة الفارغة تعني أن المنتج بلا إضافات. السجلات القديمة التي تفتقد `addonIds` تحتفظ بإضافاتها الحالية.
+
+## الفحص والنشر
+
+- `npm test` يشغّل اختبارات الكتالوج والتسعير والطلب باللغتين ولوحة الإدارة.
+- `npm run check` يفحص ملفات البيانات ومعرّفات المنتجات ومسارات الصور.
+- `npm run build` ينشئ مجلد `dist/` للنشر الثابت، ويولّد صفحة مشاركة مستقلة لكل منتج من قالب الموقع. تُنشر محتويات `dist/` على الاستضافة. لوحة الإدارة تعمل محليًا وتبقى خارج ملفات النشر.
+
+عند توفر رابط الاستضافة، أدخله في إعدادات اللوحة أو مرّره في متغير البيئة `SITE_URL` قبل البناء. يولّد البناء روابط المشاركة وعناوين الصور المطلقة تلقائيًا. اربط الاستضافة بفرع `main` لتشغيل البناء بعد تحديث الكتالوج.
+
+إذا اخترت GitHub Pages، اضبط مصدر النشر على **GitHub Actions** في إعدادات المستودع، واضبط متغير المستودع `PUBLISH_TO_GITHUB_PAGES` على `true`. بعدها يختبر سير العمل كل تحديث على `main` ويبني الموقع وينشره بعنوان Pages الفعلي. يمكن تشغيله يدويًا لأول مرة من تبويب Actions. [دليل إعداد GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+صور الكتالوج الحالية توضيحية ومضغوطة بصيغة WebP. يمكن استبدالها من لوحة الإدارة عند توفر صور فعلية.

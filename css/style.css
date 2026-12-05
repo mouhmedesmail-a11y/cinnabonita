@@ -1358,6 +1358,29 @@ html[dir="rtl"] .cart-drawer { box-shadow: 15px 0 50px rgba(0, 0, 0, 0.85); }
   border-color: var(--color-danger);
 }
 
+.address-field:not([hidden]) {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.checkout-notice {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  white-space: pre-line;
+  padding: 0.6rem 0.75rem;
+  border-inline-start: 2px solid var(--gold-primary);
+}
+
+#cart-changes {
+  margin: 1rem 1.5rem 0;
+}
+
+.product-link {
+  display: inline-block;
+  margin-block-start: 0.75rem;
+  color: var(--gold-light);
+}
+
 /* Bestseller Gold Badge */
 .badge.bestseller {
   position: absolute;

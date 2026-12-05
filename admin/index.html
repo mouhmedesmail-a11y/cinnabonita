@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>إدارة متجر سينابونيتا</title>
+  <link rel="stylesheet" href="/admin.css" />
+  <script type="module" src="/admin.js"></script>
+</head>
+<body>
+  <header>
+    <h1>إدارة متجر سينابونيتا</h1>
+    <button id="publish" type="button" disabled>نشر التعديلات إلى GitHub</button>
+  </header>
+  <main>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="workspace" hidden>
+      <div class="toolbar">
+        <label>المنتج
+          <select id="products"></select>
+        </label>
+        <button id="new-product" type="button">إضافة منتج</button>
+      </div>
+      <div class="editor">
+        <form id="product-form">
+          <h2 id="product-title">بيانات المنتج</h2>
+          <div class="fields">
+            <label>الاسم بالعربية<input name="nameAr" required maxlength="100" /></label>
+            <label>الاسم بالإنجليزية<input name="nameEn" required maxlength="100" dir="ltr" /></label>
+            <label>معرّف الرابط<input name="id" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" maxlength="64" dir="ltr" /></label>
+            <label>القسم<select name="category" required></select></label>
+            <label>الوصف بالعربية<textarea name="descriptionAr" required maxlength="600"></textarea></label>
+            <label>الوصف بالإنجليزية<textarea name="descriptionEn" required maxlength="600" dir="ltr"></textarea></label>
+            <label>المكوّنات بالعربية، سطر لكل مكوّن<textarea name="ingredientsAr"></textarea></label>
+            <label>المكوّنات بالإنجليزية، سطر لكل مكوّن<textarea name="ingredientsEn" dir="ltr"></textarea></label>
+          </div>
+          <label>صورة المنتج <input name="image" type="file" accept="image/webp,image/png,image/jpeg" /></label>
+          <label class="check"><input type="checkbox" name="illustration" /> الصورة توضيحية</label>
+          <fieldset>
+            <legend>المقاسات والأسعار بالجنيه</legend>
+            <div id="price-fields" class="fields"></div>
+            <small>اترك السعر فارغًا لأي مقاس غير مباع لهذا المنتج.</small>
+          </fieldset>
+          <fieldset>
+            <legend>الإضافات المتاحة لهذا المنتج</legend>
+            <div id="addon-fields" class="checks"></div>
+          </fieldset>
+          <div class="checks">
+            <label><input type="checkbox" name="available" /> متوفر للطلب</label>
+            <label><input type="checkbox" name="bestseller" /> الأكثر مبيعًا</label>
+          </div>
+          <button type="submit">حفظ المنتج</button>
+        </form>
+        <aside aria-labelledby="preview-title">
+          <h2 id="preview-title">معاينة البطاقة</h2>
+          <label>لغة المعاينة
+            <select id="preview-lang"><option value="ar">العربية</option><option value="en">English</option></select>
+          </label>
+          <div id="preview" class="preview">
+            <img id="preview-image" alt="" hidden />
+            <h3 id="preview-name"></h3>
+            <p id="preview-description"></p>
+            <p id="preview-price"></p>
+          </div>
+        </aside>
+      </div>
+      <details>
+        <summary>إضافة مقاس إلى القاموس</summary>
+        <form id="size-form">
+          <div class="fields">
+            <label>المعرّف<input name="id" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" dir="ltr" /></label>
+            <label>الاسم بالعربية<input name="ar" required /></label>
+            <label>الاسم بالإنجليزية<input name="en" required dir="ltr" /></label>
+          </div>
+          <button type="submit">حفظ المقاس</button>
+        </form>
+      </details>
+      <details>
+        <summary>ساعات العمل والنشر والاستلام</summary>
+        <form id="settings-form">
+          <div class="fields">
+            <label>ساعة الفتح بتوقيت القاهرة<input name="openHour" type="number" min="0" max="23" required /></label>
+            <label>ساعة الإغلاق بتوقيت القاهرة<input name="closeHour" type="number" min="0" max="24" required /></label>
+            <label>خارج ساعات العمل
+              <select name="afterHours"><option value="defer">قبول طلبات مؤجلة</option><option value="block">إيقاف الطلب حتى الفتح</option></select>
+            </label>
+            <label>رقم واتساب الدولي<input name="whatsappNumber" required inputmode="numeric" pattern="[1-9][0-9]{6,14}" dir="ltr" /></label>
+            <label>رابط الموقع المنشور<input name="publicUrl" type="url" dir="ltr" placeholder="https://" /></label>
+          </div>
+          <label class="check"><input type="checkbox" name="pickup" /> تفعيل الاستلام من الفرع</label>
+          <div class="fields">
+            <label>عنوان الفرع بالعربية<input name="addressAr" /></label>
+            <label>عنوان الفرع بالإنجليزية<input name="addressEn" dir="ltr" /></label>
+            <label>تعليمات الاستلام بالعربية<textarea name="instructionsAr"></textarea></label>
+            <label>تعليمات الاستلام بالإنجليزية<textarea name="instructionsEn" dir="ltr"></textarea></label>
+          </div>
+          <button type="submit">حفظ الإعدادات</button>
+        </form>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

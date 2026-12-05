@@ -11,9 +11,11 @@ const i18n = {
     "cart.quantity.increase": "زيادة الكمية",
     "cart.remove": "إزالة المنتج",
     "product.close": "إغلاق تفاصيل المنتج",
+    "product.link": "رابط المنتج للمشاركة",
     "whatsapp.chat": "تواصل عبر واتساب",
     "menu.title": "قائمتنا",
-    "menu.image_note": "صور المنتجات توضيحية ومولّدة رقميًا.",
+    "menu.image_note": "بعض صور المنتجات توضيحية ومولّدة رقميًا.",
+    "product.image_note": "صورة المنتج توضيحية ومولّدة رقميًا.",
     "lang.switch": "English",
     "footer.text": "© 2026 سينابونيتا. جميع الحقوق محفوظة.",
     "hero.badge": "سينابونيتا • رولات القرفة الفاخرة",
@@ -51,6 +53,18 @@ const i18n = {
     "cart.discount": "الخصم",
     "cart.total": "الإجمالي",
     "cart.area": "منطقة التوصيل",
+    "cart.area.choose": "اختر منطقة التوصيل",
+    "cart.fulfillment": "طريقة الاستلام",
+    "cart.fulfillment.choose": "اختر طريقة الاستلام",
+    "cart.fulfillment.delivery": "توصيل",
+    "cart.fulfillment.pickup": "استلام من الفرع",
+    "cart.change.price": "تغيّر سعر:",
+    "cart.change.unavailable": "أصناف لم تعد متاحة ولم تُحتسب:",
+    "cart.change.addons": "تغيّرت الإضافات المتاحة لـ:",
+    "checkout.defer": "سنبدأ مراجعة طلبك {day} الساعة {time} بتوقيت القاهرة.",
+    "checkout.block": "الطلبات متوقفة حاليًا. نفتح {day} الساعة {time} بتوقيت القاهرة.",
+    "checkout.today": "اليوم",
+    "checkout.tomorrow": "غدًا",
     "cart.promo": "كود الخصم",
     "cart.promo_ph": "مثال: WELCOME10",
     "cart.promo_apply": "تطبيق",
@@ -62,6 +76,7 @@ const i18n = {
     "starting.from": "يبدأ من",
     "price.not.set": "السعر غير محدد",
     "validation.required": "هذا الحقل مطلوب",
+    "validation.fulfillment": "حدد طريقة الاستلام أو منطقة التوصيل لإكمال الطلب.",
     "validation.phone": "أدخل رقم هاتف من 7 إلى 15 رقمًا. يمكنك استخدام علامة + في البداية.",
     "validation.empty_cart": "سلتك فارغة! الرجاء إضافة منتج أولاً.",
     "error.settings": "تعذّر تحميل إعدادات المتجر.",
@@ -80,9 +95,11 @@ const i18n = {
     "cart.quantity.increase": "Increase quantity",
     "cart.remove": "Remove item",
     "product.close": "Close product details",
+    "product.link": "Shareable product link",
     "whatsapp.chat": "Chat on WhatsApp",
     "menu.title": "Our menu",
-    "menu.image_note": "Product images are digitally generated illustrations.",
+    "menu.image_note": "Some product images are digitally generated illustrations.",
+    "product.image_note": "This product image is a digitally generated illustration.",
     "lang.switch": "العربية",
     "footer.text": "© 2026 Cinnabonita. All rights reserved.",
     "hero.badge": "Cinnabonita • Artisanal Cinnamon Rolls",
@@ -120,6 +137,18 @@ const i18n = {
     "cart.discount": "Discount",
     "cart.total": "Grand Total",
     "cart.area": "Delivery Area",
+    "cart.area.choose": "Choose a delivery area",
+    "cart.fulfillment": "Fulfillment",
+    "cart.fulfillment.choose": "Choose how to receive your order",
+    "cart.fulfillment.delivery": "Delivery",
+    "cart.fulfillment.pickup": "Store pickup",
+    "cart.change.price": "Price changed:",
+    "cart.change.unavailable": "Unavailable and excluded from the total:",
+    "cart.change.addons": "Available add-ons changed for:",
+    "checkout.defer": "We will start reviewing your order {day} at {time} Cairo time.",
+    "checkout.block": "Orders are paused. We reopen {day} at {time} Cairo time.",
+    "checkout.today": "today",
+    "checkout.tomorrow": "tomorrow",
     "cart.promo": "Promo Code",
     "cart.promo_ph": "e.g. WELCOME10",
     "cart.promo_apply": "Apply",
@@ -131,6 +160,7 @@ const i18n = {
     "starting.from": "Starting from",
     "price.not.set": "Price not set",
     "validation.required": "This field is required",
+    "validation.fulfillment": "Choose a fulfillment method or a delivery area to continue.",
     "validation.phone": "Enter 7 to 15 digits. You can start the number with +.",
     "validation.empty_cart": "Your cart is empty! Please add items first.",
     "error.settings": "Store settings could not be loaded.",
@@ -139,7 +169,7 @@ const i18n = {
   }
 };
 
-function t(key, lang) {
+export function t(key, lang) {
   const current = lang || document.documentElement.lang || "ar";
   if (i18n[current] && i18n[current][key] !== undefined) {
     return i18n[current][key];
@@ -150,7 +180,7 @@ function t(key, lang) {
   return key;
 }
 
-function applyI18n(lang) {
+export function applyI18n(lang) {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (i18n[lang] && i18n[lang][key] !== undefined) {
@@ -167,7 +197,3 @@ function applyI18n(lang) {
     el.setAttribute("aria-label", t(el.dataset.i18nLabel, lang));
   });
 }
-
-window.i18n = i18n;
-window.t = t;
-window.applyI18n = applyI18n;

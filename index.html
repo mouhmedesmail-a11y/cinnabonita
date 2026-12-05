@@ -84,7 +84,7 @@
     </section>
 
     <h2 id="menu-title" class="section-title" data-i18n="menu.title">قائمتنا</h2>
-    <p class="catalog-note" data-i18n="menu.image_note">صور المنتجات توضيحية ومولّدة رقميًا.</p>
+    <p id="catalog-image-note" class="catalog-note" data-i18n="menu.image_note">بعض صور المنتجات توضيحية ومولّدة رقميًا.</p>
     <div id="error" class="error" hidden>
       <p id="error-message" role="alert"></p>
       <button type="button" class="btn retry-btn" data-i18n="retry">إعادة المحاولة</button>
@@ -115,12 +115,23 @@
       <button type="button" class="drawer-close" aria-label="إغلاق السلة" data-i18n-label="cart.close">&times;</button>
     </div>
     <div class="drawer-scroll-container">
+      <p id="cart-changes" class="checkout-notice" role="status" hidden></p>
       <div class="drawer-body"></div>
       <div class="drawer-controls" id="drawer-controls">
-        <div class="control-group">
-          <label for="f-area" data-i18n="cart.area">منطقة التوصيل</label>
-          <select id="f-area" name="area" class="area-select"></select>
+        <div class="control-group" id="fulfillment-field" hidden>
+          <label for="f-fulfillment" data-i18n="cart.fulfillment">طريقة الاستلام</label>
+          <select id="f-fulfillment" class="area-select" aria-describedby="err-fulfillment">
+            <option value="" data-i18n="cart.fulfillment.choose">اختر طريقة الاستلام</option>
+            <option value="delivery" data-i18n="cart.fulfillment.delivery">توصيل</option>
+            <option value="pickup" data-i18n="cart.fulfillment.pickup">استلام من الفرع</option>
+          </select>
         </div>
+        <div class="control-group" id="delivery-field">
+          <label for="f-area" data-i18n="cart.area">منطقة التوصيل</label>
+          <select id="f-area" class="area-select" aria-describedby="err-fulfillment"></select>
+        </div>
+        <p id="err-fulfillment" class="err" aria-live="polite"></p>
+        <p id="pickup-details" class="checkout-notice" hidden></p>
         <div class="control-group">
           <label for="promo-input" data-i18n="cart.promo">كود الخصم</label>
           <div class="promo-row">
@@ -143,14 +154,17 @@
         <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required maxlength="32" aria-describedby="err-phone" data-i18n-placeholder="form.phone.ph" />
         <span class="err" data-err="phone" id="err-phone" aria-live="polite"></span>
 
-        <label for="f-address" data-i18n="form.address">العنوان *</label>
-        <textarea id="f-address" name="address" autocomplete="street-address" required maxlength="200" aria-describedby="err-address" data-i18n-placeholder="form.address.ph"></textarea>
-        <span class="err" data-err="address" id="err-address" aria-live="polite"></span>
+        <div class="address-field" id="address-field">
+          <label for="f-address" data-i18n="form.address">العنوان *</label>
+          <textarea id="f-address" name="address" autocomplete="street-address" required maxlength="200" aria-describedby="err-address" data-i18n-placeholder="form.address.ph"></textarea>
+          <span class="err" data-err="address" id="err-address" aria-live="polite"></span>
+        </div>
 
         <label for="f-notes" data-i18n="form.notes">ملاحظات (اختياري)</label>
         <textarea id="f-notes" name="notes" maxlength="500" data-i18n-placeholder="form.notes.ph"></textarea>
 
         <div class="err general-err" id="form-general-err" aria-live="polite"></div>
+        <p id="checkout-timing" class="checkout-notice" aria-live="polite" hidden></p>
         <button type="submit" class="btn btn-submit" data-i18n="form.submit">إرسال الطلب عبر واتساب</button>
       </form>
     </div>
@@ -162,7 +176,7 @@
     <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <button type="button" class="modal-close" aria-label="إغلاق تفاصيل المنتج" data-i18n-label="product.close">&times;</button>
       <div class="modal-gallery"></div>
-      <p class="catalog-note" data-i18n="menu.image_note">صور المنتجات توضيحية ومولّدة رقميًا.</p>
+      <p id="product-image-note" class="catalog-note" data-i18n="product.image_note">صورة المنتج توضيحية ومولّدة رقميًا.</p>
       <h2 id="modal-title" class="modal-name"></h2>
       <p class="modal-desc"></p>
       <ul class="modal-ingredients"></ul>
@@ -174,15 +188,12 @@
       </div>
       <p class="modal-price"></p>
       <button class="btn modal-add" data-i18n="cart.add">أضف للسلة</button>
+      <a id="product-link" class="product-link" data-i18n="product.link">رابط المنتج للمشاركة</a>
     </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/dialog.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/whatsapp.js"></script>
-  <script src="js/app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

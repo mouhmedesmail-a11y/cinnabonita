@@ -14,8 +14,14 @@
     "openHour": 10,
     "closeHour": 24
   },
+  "afterHours": "defer",
+  "pickup": {
+    "enabled": false,
+    "address": { "ar": "", "en": "" },
+    "instructions": { "ar": "", "en": "" }
+  },
+  "publicUrl": "",
   "deliveryAreas": [
-    { "id": "pickup", "name": { "ar": "استلام من الفرع (مجاناً)", "en": "Store Pickup (Free)" }, "fee": 0 },
     { "id": "maadi", "name": { "ar": "المعادي", "en": "Maadi" }, "fee": 25 },
     { "id": "zamalek", "name": { "ar": "الزمالك / وسط البلد", "en": "Zamalek / Downtown" }, "fee": 30 },
     { "id": "nasr-city", "name": { "ar": "مدينة نصر", "en": "Nasr City" }, "fee": 35 },

@@ -1,6 +1,13 @@
+import { sizeName, validMoney } from "./catalog.js";
+import { getFulfillment } from "./checkout.js";
+import { normalizeAddons, priceOrder, priceSelection, reconcileCart } from "./pricing.js";
+import { activateStoreDialog, deactivateStoreDialog } from "./dialog.js";
+import { t } from "./i18n.js";
+import { escapeHtml } from "./ui.js";
+
 const CART_KEY = "cinnabonita_cart";
 let cartInMemory = null;
-window.activePromoCode = null;
+let activePromoCode = null;
 
 function readRaw() {
   if (cartInMemory) return cartInMemory;
@@ -20,7 +27,8 @@ function readRaw() {
     const key = JSON.stringify([item.productId, item.size, addons]);
     const line = lines.get(key);
     if (line) line.qty += qty;
-    else lines.set(key, { productId: item.productId, size: item.size, addons, qty });
+    else lines.set(key, { productId: item.productId, size: item.size, addons, qty,
+      ...(validMoney(item.unitPrice) ? { unitPrice: item.unitPrice } : {}) });
   }
   return [...lines.values()];
 }
@@ -34,19 +42,17 @@ function writeRaw(lines) {
   }
 }
 
-function normalizeAddons(addons) {
-  if (!Array.isArray(addons)) return [];
-  return [...new Set(addons.filter((id) => typeof id === "string" && id))].sort();
-}
-
 function makeAddonsKey(addons) {
   return normalizeAddons(addons).join(",");
 }
 
-function addToCart(productId, size, qty, addons) {
+export function addToCart(productId, size, qty, addons) {
+  const product = catalog?.products.find(({ id }) => id === productId);
+  const selection = catalog && priceSelection(catalog, product, size, addons);
+  if (!selection) return;
   const lines = readRaw();
   const q = qty || 1;
-  const normAddons = normalizeAddons(addons);
+  const normAddons = normalizeAddons(selection.addons.map(({ id }) => id));
   const key = normAddons.join(",");
   const existing = lines.find(
     (l) => l.productId === productId && l.size === size && makeAddonsKey(l.addons) === key
@@ -54,7 +60,7 @@ function addToCart(productId, size, qty, addons) {
   if (existing) {
     existing.qty += q;
   } else {
-    lines.push({ productId, size, addons: normAddons, qty: q });
+    lines.push({ productId, size, addons: normAddons, qty: q, unitPrice: selection.price });
   }
   writeRaw(lines);
   updateCartBadge();
@@ -88,7 +94,7 @@ function removeItem(productId, size, addonsKey = "") {
 
 function clearCart() {
   writeRaw([]);
-  window.activePromoCode = null;
+  activePromoCode = null;
   const promoInput = document.getElementById("promo-input");
   const promoMsg = document.getElementById("promo-msg");
   if (promoInput) promoInput.value = "";
@@ -97,97 +103,70 @@ function clearCart() {
   renderCartDrawer();
 }
 
-function getCartLines(products) {
-  const data = products || window.productsData || {};
-  const prods = data.products || [];
-  const allAddons = data.addons || [];
-  const raw = readRaw();
-  const lines = [];
+let catalog = null;
+let settings = null;
 
-  raw.forEach((r) => {
-    const p = prods.find((x) => x.id === r.productId);
-    const basePrice = p?.prices?.[r.size];
-    if (!p || p.available === false || !Number.isFinite(basePrice) || basePrice <= 0) return;
-    const normAddons = normalizeAddons(r.addons);
-    const addonObjs = normAddons
-      .map((id) => allAddons.find((a) => a.id === id))
-      .filter(Boolean);
-    const addonsPrice = addonObjs.reduce((s, a) => s + (a.price || 0), 0);
-
-    lines.push({
-      productId: r.productId,
-      size: r.size,
-      addons: normAddons,
-      addonsKey: normAddons.join(","),
-      addonObjs,
-      qty: r.qty,
-      product: p,
-      price: basePrice + addonsPrice
-    });
+export function configureCart(nextCatalog, nextSettings) {
+  catalog = nextCatalog;
+  settings = nextSettings;
+  const stored = readRaw();
+  let upgraded = false;
+  const rows = stored.map((row) => {
+    if (row.unitPrice !== undefined) return row;
+    const product = catalog.products.find(({ id }) => id === row.productId);
+    const selection = priceSelection(catalog, product, row.size, row.addons);
+    if (!selection) return row;
+    upgraded = true;
+    return { ...row, unitPrice: selection.price };
   });
-
-  return lines;
+  if (upgraded) writeRaw(rows);
 }
 
-function cartCount() {
-  return getCartLines().reduce((sum, line) => sum + line.qty, 0);
+export function setPromoCode(code) {
+  activePromoCode = code;
 }
 
-function cartTotal(products) {
-  return getCartLines(products).reduce((s, l) => s + l.price * l.qty, 0);
+export function currentFulfillment() {
+  if (!settings) return null;
+  const method = document.getElementById("f-fulfillment").value;
+  const area = document.getElementById("f-area").value;
+  return getFulfillment(settings, method, area, document.documentElement.lang);
 }
 
-function getCartPricing(products, settings) {
-  const cfg = settings || window.settings || {};
-  const lang = document.documentElement.lang || "ar";
-  const subtotal = cartTotal(products);
-
-  let discount = 0;
-  const code = window.activePromoCode;
-  if (code && cfg.promoCodes && Object.hasOwn(cfg.promoCodes, code)) {
-    const promo = cfg.promoCodes[code];
-    if (promo.type === "percent") {
-      discount = Math.round((subtotal * promo.value) / 100);
-    } else if (promo.type === "fixed") {
-      discount = Math.min(subtotal, promo.value);
-    }
-  }
-
-  let deliveryFee = 0;
-  let areaName = "";
-  const areaSelect = document.getElementById("f-area");
-  const areas = cfg.deliveryAreas || [];
-  if (areas.length > 0) {
-    const selectedId = areaSelect && areaSelect.value ? areaSelect.value : areas[0].id;
-    const found = areas.find((a) => a.id === selectedId) || areas[0];
-    deliveryFee = found.fee || 0;
-    areaName = (found.name && found.name[lang]) || found.id;
-  }
-
-  const grandTotal = Math.max(0, subtotal - discount) + deliveryFee;
-  return { subtotal, discount, promoCode: code, deliveryFee, areaName, grandTotal };
+export function getCartLines() {
+  return reconcileCart(readRaw(), catalog).lines;
 }
 
-function updateCartBadge() {
+export function getCartPricing(lines = getCartLines()) {
+  return priceOrder(lines, settings || {}, currentFulfillment(), activePromoCode);
+}
+
+export function updateCartBadge() {
   const badge = document.querySelector(".cart-badge");
   if (badge) {
-    badge.textContent = cartCount();
+    badge.textContent = getCartLines().reduce((sum, line) => sum + line.qty, 0);
   }
 }
 
-function renderCartDrawer() {
+export function renderCartDrawer() {
   const drawer = document.getElementById("cart-drawer");
   if (!drawer) return;
   const lang = document.documentElement.lang || "ar";
-  const prods = window.productsData;
-  const lines = getCartLines(prods);
-  const currency = escapeHtml(window.settings?.currency?.[lang]);
+  const { lines, changes } = reconcileCart(readRaw(), catalog);
+  const currency = escapeHtml(settings?.currency?.[lang]);
   const body = drawer.querySelector(".drawer-body");
   const controls = document.getElementById("drawer-controls");
   const summary = drawer.querySelector(".drawer-summary");
   const form = document.getElementById("checkout-form");
 
   if (!body) return;
+  const notice = document.getElementById("cart-changes");
+  notice.textContent = ["price", "addons", "unavailable"].filter((type) => changes.some((entry) => entry.type === type)).map((type) => {
+    const entries = changes.filter((entry) => entry.type === type);
+    const names = [...new Set(entries.map(({ product, row }) => product?.name[lang] || row.productId))];
+    return `${t(`cart.change.${type}`, lang)} ${names.join(lang === "ar" ? "، " : ", ")}`;
+  }).join("\n");
+  notice.hidden = !changes.length;
   const focused = document.activeElement;
   const focusedAction = body.contains(focused) && focused.dataset.action ? focused.dataset : null;
 
@@ -195,12 +174,16 @@ function renderCartDrawer() {
     body.innerHTML = `
       <div class="empty-state">
         <div class="icon">🛒</div>
-        <h3>${window.t ? window.t("cart.empty.title", lang) : (lang === "ar" ? "السلة فارغة" : "Your Cart is Empty")}</h3>
-        <p>${window.t ? window.t("cart.empty.msg", lang) : (lang === "ar" ? "لم تقم بإضافة أي أصناف بعد" : "No items added yet")}</p>
+        <h3>${t("cart.empty.title", lang)}</h3>
+        <p>${t("cart.empty.msg", lang)}</p>
       </div>`;
     if (controls) controls.style.display = "none";
-    if (summary) summary.style.display = "none";
+    if (summary) {
+      summary.style.display = changes.length ? "" : "none";
+      summary.querySelector(".drawer-total").replaceChildren();
+    }
     if (form) form.style.display = "none";
+    document.getElementById("clear-cart").hidden = !changes.length;
     if (drawer.classList.contains("open") && (focusedAction || drawer.contains(focused)) && !focused.getClientRects().length) {
       drawer.querySelector(".drawer-close").focus();
     }
@@ -210,11 +193,12 @@ function renderCartDrawer() {
   if (controls) controls.style.display = "";
   if (summary) summary.style.display = "";
   if (form) form.style.display = "";
+  document.getElementById("clear-cart").hidden = false;
 
   body.innerHTML = lines.map((l) => {
     const name = escapeHtml(l.product.name?.[lang]);
     const img = escapeHtml(l.product.images?.[0]);
-    const localizedSize = escapeHtml(sizeLabel(l.size));
+    const localizedSize = escapeHtml(sizeName(catalog, l.size, lang));
     const itemAttrs = `data-id="${escapeHtml(l.productId)}" data-size="${escapeHtml(l.size)}" data-addons="${escapeHtml(l.addonsKey)}"`;
     const addonsHtml = l.addonObjs.length
       ? `<div class="line-addons">${l.addonObjs.map((a) => `+ ${escapeHtml(a.name?.[lang] || a.id)}`).join("، ")}</div>`
@@ -237,11 +221,11 @@ function renderCartDrawer() {
       </div>`;
   }).join("");
 
-  const pricing = getCartPricing(prods, window.settings);
-  const subLabel = window.t ? window.t("cart.subtotal", lang) : "Subtotal";
-  const delLabel = window.t ? window.t("cart.delivery", lang) : "Delivery";
-  const discLabel = window.t ? window.t("cart.discount", lang) : "Discount";
-  const totalLabel = window.t ? window.t("cart.total", lang) : "Total";
+  const pricing = getCartPricing(lines);
+  const subLabel = t("cart.subtotal", lang);
+  const delLabel = t("cart.delivery", lang);
+  const discLabel = t("cart.discount", lang);
+  const totalLabel = t("cart.total", lang);
 
   const totalEl = drawer.querySelector(".drawer-total");
   if (totalEl) {
@@ -249,14 +233,15 @@ function renderCartDrawer() {
     if (pricing.discount > 0) {
       breakdown += `<div class="summary-row summary-discount"><span>${discLabel} (${escapeHtml(pricing.promoCode)}):</span> <span>-${pricing.discount} ${currency}</span></div>`;
     }
-    breakdown += `<div class="summary-row"><span>${delLabel}:</span> <span>${pricing.deliveryFee} ${currency}</span></div>`;
-    breakdown += `<div class="summary-row summary-grand"><span>${totalLabel}:</span> <span>${pricing.grandTotal} ${currency}</span></div>`;
+    const formatAmount = (value) => value === null ? "—" : `${value} ${currency}`;
+    breakdown += `<div class="summary-row"><span>${delLabel}:</span> <span>${formatAmount(pricing.deliveryFee)}</span></div>`;
+    breakdown += `<div class="summary-row summary-grand"><span>${totalLabel}:</span> <span>${formatAmount(pricing.grandTotal)}</span></div>`;
     totalEl.innerHTML = breakdown;
   }
 
   const clearBtn = document.getElementById("clear-cart");
   if (clearBtn) {
-    clearBtn.textContent = window.t ? window.t("cart.clear", lang) : (lang === "ar" ? "إفراغ السلة" : "Clear Cart");
+    clearBtn.textContent = t("cart.clear", lang);
   }
 
   const itemButtons = [...body.querySelectorAll("button[data-action]")];
@@ -281,7 +266,7 @@ function renderCartDrawer() {
   });
 }
 
-function openCart(opener = document.querySelector(".cart-btn")) {
+export function openCart(opener = document.querySelector(".cart-btn")) {
   const d = document.getElementById("cart-drawer");
   const backdrop = document.getElementById("cart-backdrop");
   if (!d || d.classList.contains("open")) return;
@@ -316,16 +301,3 @@ document.addEventListener("DOMContentLoaded", () => {
   const clearBtn = document.getElementById("clear-cart");
   if (clearBtn) clearBtn.addEventListener("click", clearCart);
 });
-
-window.addToCart = addToCart;
-window.setQty = setQty;
-window.removeItem = removeItem;
-window.clearCart = clearCart;
-window.getCartLines = getCartLines;
-window.cartCount = cartCount;
-window.cartTotal = cartTotal;
-window.getCartPricing = getCartPricing;
-window.updateCartBadge = updateCartBadge;
-window.renderCartDrawer = renderCartDrawer;
-window.openCart = openCart;
-window.closeCart = closeCart;

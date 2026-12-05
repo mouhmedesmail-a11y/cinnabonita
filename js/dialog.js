@@ -6,13 +6,13 @@ function setStorePageInert(inert) {
   });
 }
 
-function activateStoreDialog(panel, opener, close) {
+export function activateStoreDialog(panel, opener, close) {
   activeStoreDialog = { panel, opener, close };
   setStorePageInert(true);
   panel.querySelector("button").focus({ preventScroll: true });
 }
 
-function deactivateStoreDialog(panel) {
+export function deactivateStoreDialog(panel) {
   if (activeStoreDialog?.panel !== panel) return null;
   const { opener } = activeStoreDialog;
   activeStoreDialog = null;
